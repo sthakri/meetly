@@ -1,0 +1,263 @@
+/* ControlBar Container */
+.controlBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+
+  z-index: 101;
+}
+
+/* Control Buttons Container */
+.controlButtons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Individual Control Button */
+.controlButton {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  transition: all 0.3s ease !important;
+  position: relative;
+}
+
+/* Active State (Feature is ON) */
+.controlButton.active {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+.controlButton.active:hover {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+  transform: scale(1.1);
+}
+
+/* Inactive State (Feature is OFF) */
+.controlButton.inactive {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.controlButton.inactive:hover {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+  transform: scale(1.1);
+}
+
+/* End Call Button (Special Red Styling) */
+.controlButton.endCallButton {
+  background-color: #dc3545 !important;
+  color: white !important;
+}
+
+.controlButton.endCallButton:hover {
+  background-color: #c82333 !important;
+  transform: scale(1.1);
+}
+
+/* Disabled State */
+.controlButton:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.controlButton:disabled:hover {
+  transform: none !important;
+}
+
+/* Icon Styling */
+.icon {
+  font-size: 28px !important;
+}
+
+/* Chat Badge */
+.chatBadge {
+  display: inline-flex;
+}
+
+/* Active Indicator Ring */
+.controlButton.active::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Button Pressed Animation */
+.controlButton:active {
+  transform: scale(0.95) !important;
+}
+
+/* Tooltip Styling (Material-UI Override) */
+:global(.MuiTooltip-tooltip) {
+  font-size: 14px !important;
+  background-color: rgba(0, 0, 0, 0.9) !important;
+  padding: 8px 12px !important;
+}
+
+/* Responsive Design */
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) {
+  .controlButtons {
+    gap: 12px;
+    padding: 10px 20px;
+  }
+
+  .controlButton {
+    width: 50px !important;
+    height: 50px !important;
+  }
+
+  .icon {
+    font-size: 24px !important;
+  }
+}
+
+/* Mobile Landscape (576px - 767px) */
+@media (max-width: 767px) {
+  .controlBar {
+    padding: 15px 0;
+  }
+
+  .controlButtons {
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 40px;
+  }
+
+  .controlButton {
+    width: 46px !important;
+    height: 46px !important;
+  }
+
+  .icon {
+    font-size: 22px !important;
+  }
+}
+
+/* Mobile Portrait (<576px) */
+@media (max-width: 575px) {
+  .controlBar {
+    padding: 12px 0;
+  }
+
+  .controlButtons {
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 30px;
+  }
+
+  .controlButton {
+    width: 42px !important;
+    height: 42px !important;
+  }
+
+  .icon {
+    font-size: 20px !important;
+  }
+
+  /* Hide screen share on very small screens */
+  .controlButton:nth-child(4) {
+    display: none;
+  }
+}
+
+/* Small Mobile (<400px) */
+@media (max-width: 399px) {
+  .controlButtons {
+    gap: 6px;
+    padding: 5px 10px;
+  }
+
+  .controlButton {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .icon {
+    font-size: 18px !important;
+  }
+}
+
+/* Accessibility - Focus States */
+.controlButton:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .controlButtons {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid white;
+  }
+
+  .controlButton {
+    border: 1px solid white;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .controlButton,
+  .icon {
+    transition: none !important;
+  }
+
+  .controlButton.active::before {
+    animation: none;
+  }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+  .controlButtons {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Light Theme Support */
+@media (prefers-color-scheme: light) {
+  .controlBar {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  }
+
+  .controlButtons {
+    background: rgba(0, 0, 0, 0.3);
+  }
+}

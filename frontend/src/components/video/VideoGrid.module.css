@@ -1,0 +1,333 @@
+/* VideoGrid Container - Bootstrap-inspired responsive grid system */
+.videoGrid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  gap: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Video Wrapper - Contains individual video player */
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.videoWrapper:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Grid Layout: 1 Participant (Full Screen) */
+.grid1 {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  padding: 0;
+}
+
+.grid1 .videoWrapper {
+  border-radius: 0;
+  min-height: 100vh;
+}
+
+/* Grid Layout: 2 Participants (Side by Side / Stacked) */
+.grid2 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(300px, 1fr);
+}
+
+/* Grid Layout: 3-4 Participants (2x2 Grid) */
+.grid4 {
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(250px, 1fr);
+}
+
+/* Grid Layout: 5-6 Participants (3x2 Grid) */
+.grid6 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(220px, 1fr);
+}
+
+/* Grid Layout: 7-9 Participants (3x3 Grid) */
+.grid9 {
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(200px, 1fr);
+}
+
+/* Grid Layout: 10+ Participants (4x4 Grid with scroll) */
+.gridMany {
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(180px, auto);
+  max-height: calc(100vh - 120px);
+}
+
+/* Empty State */
+.emptyState {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  color: white;
+}
+
+.emptyStateContent {
+  text-align: center;
+  padding: 40px;
+}
+
+.emptyStateContent h3 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.emptyStateContent p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Responsive Design - Bootstrap Breakpoints */
+
+/* Large Desktop (≥1200px) */
+@media (min-width: 1200px) {
+  .videoGrid {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .grid2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(300px, 1fr);
+  }
+
+  .grid6 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(280px, 1fr);
+  }
+
+  .grid9 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(260px, 1fr);
+  }
+
+  .gridMany {
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(220px, auto);
+  }
+}
+
+/* Medium Desktop (992px - 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+  .videoGrid {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .grid6 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(220px, 1fr);
+  }
+
+  .grid9 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(200px, 1fr);
+  }
+
+  .gridMany {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(180px, auto);
+  }
+}
+
+/* Tablet (768px - 991px) */
+@media (max-width: 991px) and (min-width: 768px) {
+  .videoGrid {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .grid2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(250px, 1fr);
+  }
+
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(220px, 1fr);
+  }
+
+  .grid6 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(200px, 1fr);
+  }
+
+  .grid9 {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(180px, 1fr);
+  }
+
+  .gridMany {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: minmax(160px, auto);
+  }
+}
+
+/* Mobile Landscape (576px - 767px) */
+@media (max-width: 767px) and (min-width: 576px) {
+  .videoGrid {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .grid2 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(200px, 1fr);
+  }
+
+  .grid4 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(180px, 1fr);
+  }
+
+  .grid6 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(160px, 1fr);
+  }
+
+  .grid9 {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(150px, 1fr);
+  }
+
+  .gridMany {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(140px, auto);
+  }
+
+  .videoWrapper {
+    min-height: 150px;
+  }
+}
+
+/* Mobile Portrait (<576px) */
+@media (max-width: 575px) {
+  .videoGrid {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .grid1 {
+    padding: 0;
+  }
+
+  .grid2 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(200px, 1fr);
+  }
+
+  .grid4 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(180px, 1fr);
+  }
+
+  .grid6 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(160px, 1fr);
+  }
+
+  .grid9 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(150px, 1fr);
+  }
+
+  .gridMany {
+    grid-template-columns: 1fr;
+    grid-auto-rows: minmax(140px, auto);
+  }
+
+  .videoWrapper {
+    min-height: 140px;
+    border-radius: 8px;
+  }
+
+  .emptyStateContent h3 {
+    font-size: 20px;
+  }
+
+  .emptyStateContent p {
+    font-size: 14px;
+  }
+}
+
+/* Custom Scrollbar for Grid */
+.videoGrid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.videoGrid::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+.videoGrid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.videoGrid::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Animation for new videos joining */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.videoWrapper {
+  animation: slideIn 0.3s ease;
+}
+
+/* Aspect Ratio Support */
+.videoWrapper::before {
+  content: "";
+  display: block;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.videoWrapper > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure video players fill wrapper */
+.videoWrapper :global(.videoPlayerContainer) {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
